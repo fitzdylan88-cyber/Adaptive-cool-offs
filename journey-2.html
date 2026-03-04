@@ -1,0 +1,823 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Journey 2 — Medium Risk · Adaptive Cool Offs</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body class="j2-body">
+
+  <!-- ======================================================
+       SCREEN 1 — Operator Dashboard (user list)
+       ====================================================== -->
+  <div class="screen active" id="screen-1">
+
+    <header class="op-header">
+      <div class="op-logo">
+        <div class="mark">SB</div>
+        <div class="name">
+          Sky Bet Operator Hub
+          <span class="sub">Responsible Gambling Tools</span>
+        </div>
+      </div>
+      <div class="op-user">
+        <span>Sarah Mitchell</span>
+        <div class="op-avatar">SM</div>
+      </div>
+    </header>
+
+    <nav class="op-subnav">
+      <button class="active">User Monitoring</button>
+      <button>Cool-Off Blocks</button>
+      <button>Reports</button>
+      <button>Settings</button>
+    </nav>
+
+    <div class="op-content">
+
+      <div class="op-page-header">
+        <div>
+          <h1>User Monitoring</h1>
+          <p>Active users flagged by usage thresholds this week</p>
+        </div>
+        <button style="background:var(--op-blue);color:#fff;font-size:13px;padding:9px 18px;border-radius:6px;">
+          + New Block
+        </button>
+      </div>
+
+      <!-- Stats row -->
+      <div class="stats-row">
+        <div class="stat-card">
+          <div class="s-label">Flagged Users</div>
+          <div class="s-value" style="color:var(--op-orange)">14</div>
+          <div class="s-sub">This week</div>
+        </div>
+        <div class="stat-card">
+          <div class="s-label">Blocks Active</div>
+          <div class="s-value" style="color:var(--op-blue)">6</div>
+          <div class="s-sub">Cool-off applied</div>
+        </div>
+        <div class="stat-card">
+          <div class="s-label">Auto-logouts</div>
+          <div class="s-value" style="color:var(--op-red)">3</div>
+          <div class="s-sub">Last 7 days</div>
+        </div>
+      </div>
+
+      <!-- User table -->
+      <div class="op-table-card">
+        <div class="table-header">
+          <h3>Flagged Users</h3>
+          <div class="table-filter">
+            <button class="filter-btn active">All</button>
+            <button class="filter-btn">Medium</button>
+            <button class="filter-btn">High</button>
+          </div>
+        </div>
+
+        <table class="users-table">
+          <thead>
+            <tr>
+              <th>User</th>
+              <th>Weekly Hours</th>
+              <th>Risk</th>
+              <th>Status</th>
+              <th></th>
+            </tr>
+          </thead>
+          <tbody>
+
+            <tr onclick="goToScreen('screen-2')" class="flagged" style="cursor:pointer;">
+              <td>
+                <div class="user-name">J. Taylor</div>
+                <div class="user-email">j.taylor@email.com · ID #88421</div>
+              </td>
+              <td>
+                <div class="hours-bar-wrap">
+                  <div class="hours-bar-bg">
+                    <div class="hours-bar-fill fill-medium" style="width:91%"></div>
+                  </div>
+                  <span class="hours-label" style="color:var(--op-orange)">18h 20m</span>
+                </div>
+              </td>
+              <td><span class="badge badge-medium">⚠ Medium</span></td>
+              <td><span style="color:var(--op-text-muted);font-size:13px;">No block</span></td>
+              <td><span style="color:var(--op-blue);font-size:13px;font-weight:600;">Review →</span></td>
+            </tr>
+
+            <tr>
+              <td>
+                <div class="user-name">R. Patel</div>
+                <div class="user-email">r.patel@email.com · ID #72039</div>
+              </td>
+              <td>
+                <div class="hours-bar-wrap">
+                  <div class="hours-bar-bg">
+                    <div class="hours-bar-fill fill-high" style="width:100%"></div>
+                  </div>
+                  <span class="hours-label" style="color:var(--op-red)">26h 10m</span>
+                </div>
+              </td>
+              <td><span class="badge badge-high">⛔ High</span></td>
+              <td><span style="color:var(--op-green);font-size:13px;font-weight:600;">Block active</span></td>
+              <td><span style="color:var(--op-blue);font-size:13px;font-weight:600;">View →</span></td>
+            </tr>
+
+            <tr>
+              <td>
+                <div class="user-name">C. Evans</div>
+                <div class="user-email">c.evans@email.com · ID #53817</div>
+              </td>
+              <td>
+                <div class="hours-bar-wrap">
+                  <div class="hours-bar-bg">
+                    <div class="hours-bar-fill fill-low" style="width:50%"></div>
+                  </div>
+                  <span class="hours-label" style="color:var(--op-green)">10h 05m</span>
+                </div>
+              </td>
+              <td><span class="badge badge-low">✓ Low</span></td>
+              <td><span style="color:var(--op-text-muted);font-size:13px;">No block</span></td>
+              <td><span style="color:var(--op-blue);font-size:13px;font-weight:600;">View →</span></td>
+            </tr>
+
+            <tr>
+              <td>
+                <div class="user-name">M. Johnson</div>
+                <div class="user-email">m.johnson@email.com · ID #91044</div>
+              </td>
+              <td>
+                <div class="hours-bar-wrap">
+                  <div class="hours-bar-bg">
+                    <div class="hours-bar-fill fill-medium" style="width:78%"></div>
+                  </div>
+                  <span class="hours-label" style="color:var(--op-orange)">15h 30m</span>
+                </div>
+              </td>
+              <td><span class="badge badge-medium">⚠ Medium</span></td>
+              <td><span style="color:var(--op-text-muted);font-size:13px;">No block</span></td>
+              <td><span style="color:var(--op-blue);font-size:13px;font-weight:600;">View →</span></td>
+            </tr>
+
+            <tr>
+              <td>
+                <div class="user-name">A. Williams</div>
+                <div class="user-email">a.williams@email.com · ID #64521</div>
+              </td>
+              <td>
+                <div class="hours-bar-wrap">
+                  <div class="hours-bar-bg">
+                    <div class="hours-bar-fill fill-low" style="width:35%"></div>
+                  </div>
+                  <span class="hours-label" style="color:var(--op-green)">7h 00m</span>
+                </div>
+              </td>
+              <td><span class="badge badge-low">✓ Low</span></td>
+              <td><span style="color:var(--op-text-muted);font-size:13px;">No block</span></td>
+              <td><span style="color:var(--op-blue);font-size:13px;font-weight:600;">View →</span></td>
+            </tr>
+
+          </tbody>
+        </table>
+      </div>
+
+      <div style="text-align:center;padding:8px 0;">
+        <span style="font-size:12px;color:var(--op-text-muted);">Prototype · Click on <strong>J. Taylor</strong> to continue the journey</span>
+      </div>
+
+    </div>
+
+  </div>
+
+  <!-- ======================================================
+       SCREEN 2 — User Detail View (J. Taylor)
+       ====================================================== -->
+  <div class="screen" id="screen-2">
+
+    <header class="op-header">
+      <div class="op-logo">
+        <div class="mark">SB</div>
+        <div class="name">
+          Sky Bet Operator Hub
+          <span class="sub">Responsible Gambling Tools</span>
+        </div>
+      </div>
+      <div class="op-user">
+        <span>Sarah Mitchell</span>
+        <div class="op-avatar">SM</div>
+      </div>
+    </header>
+
+    <nav class="op-subnav">
+      <button class="active">User Monitoring</button>
+      <button>Cool-Off Blocks</button>
+      <button>Reports</button>
+      <button>Settings</button>
+    </nav>
+
+    <div class="op-content">
+
+      <button class="back-btn" onclick="goToScreen('screen-1')">← User Monitoring</button>
+
+      <!-- User header card -->
+      <div class="user-detail-header">
+        <div class="user-detail-avatar">JT</div>
+        <div class="user-detail-info">
+          <h2>J. Taylor</h2>
+          <div class="uid">ID #88421 · j.taylor@email.com · Member since Jan 2021</div>
+          <span class="badge badge-medium">⚠ Medium Risk</span>
+        </div>
+        <button onclick="goToScreen('screen-3')" style="background:var(--op-orange);color:#fff;font-size:13px;padding:9px 18px;border-radius:6px;font-weight:700;white-space:nowrap;align-self:flex-start;">
+          Apply Cool-Off Block
+        </button>
+      </div>
+
+      <!-- Detail stats -->
+      <div class="detail-stats" style="background:var(--op-card);border:1px solid var(--op-border);border-radius:var(--radius);padding:20px 24px;">
+        <div class="detail-stat">
+          <div class="ds-value" style="color:var(--op-orange)">18h 20m</div>
+          <div class="ds-label">This week</div>
+        </div>
+        <div class="detail-stat">
+          <div class="ds-value">£340</div>
+          <div class="ds-label">Wagered this week</div>
+        </div>
+        <div class="detail-stat">
+          <div class="ds-value">6</div>
+          <div class="ds-label">Sessions this week</div>
+        </div>
+      </div>
+
+      <!-- Activity chart -->
+      <div class="activity-card">
+        <h3>Daily Activity — This Week</h3>
+        <div class="chart-bars">
+          <!-- Mon -->
+          <div class="chart-bar-wrap">
+            <div class="chart-bar-track">
+              <div class="chart-bar-fill past" style="height:55%"></div>
+            </div>
+            <div class="chart-day">Mon</div>
+            <div class="chart-hrs">2.8h</div>
+          </div>
+          <!-- Tue -->
+          <div class="chart-bar-wrap">
+            <div class="chart-bar-track">
+              <div class="chart-bar-fill past" style="height:35%"></div>
+            </div>
+            <div class="chart-day">Tue</div>
+            <div class="chart-hrs">1.5h</div>
+          </div>
+          <!-- Wed -->
+          <div class="chart-bar-wrap">
+            <div class="chart-bar-track">
+              <div class="chart-bar-fill past" style="height:70%"></div>
+            </div>
+            <div class="chart-day">Wed</div>
+            <div class="chart-hrs">3.5h</div>
+          </div>
+          <!-- Thu -->
+          <div class="chart-bar-wrap">
+            <div class="chart-bar-track">
+              <div class="chart-bar-fill past" style="height:20%"></div>
+            </div>
+            <div class="chart-day">Thu</div>
+            <div class="chart-hrs">1.0h</div>
+          </div>
+          <!-- Fri -->
+          <div class="chart-bar-wrap">
+            <div class="chart-bar-track">
+              <div class="chart-bar-fill past" style="height:50%"></div>
+            </div>
+            <div class="chart-day">Fri</div>
+            <div class="chart-hrs">2.5h</div>
+          </div>
+          <!-- Sat -->
+          <div class="chart-bar-wrap">
+            <div class="chart-bar-track">
+              <div class="chart-bar-fill past" style="height:80%"></div>
+            </div>
+            <div class="chart-day">Sat</div>
+            <div class="chart-hrs">4.0h</div>
+          </div>
+          <!-- Today (Sun) -->
+          <div class="chart-bar-wrap">
+            <div class="chart-bar-track">
+              <div class="chart-bar-fill today" style="height:60%"></div>
+            </div>
+            <div class="chart-day" style="color:var(--op-orange);font-weight:700;">Today</div>
+            <div class="chart-hrs" style="color:var(--op-orange);">3.0h</div>
+          </div>
+        </div>
+        <div class="chart-legend">
+          <div class="legend-item">
+            <div class="legend-dot" style="background:#CBD5E1"></div>
+            Previous days
+          </div>
+          <div class="legend-item">
+            <div class="legend-dot" style="background:var(--op-orange)"></div>
+            Today
+          </div>
+        </div>
+      </div>
+
+      <!-- Weekly usage progress -->
+      <div class="weekly-usage-card">
+        <h3>Weekly Usage</h3>
+        <div class="weekly-bar-wrap">
+          <div class="weekly-bar-bg">
+            <div class="weekly-bar-fill" style="width:91.7%"></div>
+          </div>
+          <div class="weekly-bar-labels">
+            <span class="current">18h 20m used</span>
+            <span>No limit set</span>
+          </div>
+        </div>
+        <div class="current-limits">
+          <div class="cl-row"><span class="cl-label">Weekly limit</span><span class="cl-val" style="color:var(--op-text-muted)">Not set</span></div>
+          <div class="cl-row"><span class="cl-label">Daily session limit</span><span class="cl-val" style="color:var(--op-text-muted)">Not set</span></div>
+          <div class="cl-row"><span class="cl-label">Cool-off block</span><span class="cl-val" style="color:var(--op-text-muted)">None</span></div>
+        </div>
+      </div>
+
+      <div style="text-align:center;padding:4px 0 8px;">
+        <button onclick="goToScreen('screen-3')" style="background:var(--op-orange);color:#fff;padding:12px 32px;border-radius:6px;font-size:15px;font-weight:700;">
+          Apply Cool-Off Block →
+        </button>
+      </div>
+
+    </div>
+
+  </div>
+
+  <!-- ======================================================
+       SCREEN 3 — Set Cool-Off Block
+       ====================================================== -->
+  <div class="screen" id="screen-3">
+
+    <header class="op-header">
+      <div class="op-logo">
+        <div class="mark">SB</div>
+        <div class="name">
+          Sky Bet Operator Hub
+          <span class="sub">Responsible Gambling Tools</span>
+        </div>
+      </div>
+      <div class="op-user">
+        <span>Sarah Mitchell</span>
+        <div class="op-avatar">SM</div>
+      </div>
+    </header>
+
+    <nav class="op-subnav">
+      <button class="active">User Monitoring</button>
+      <button>Cool-Off Blocks</button>
+      <button>Reports</button>
+      <button>Settings</button>
+    </nav>
+
+    <div class="op-content">
+
+      <button class="back-btn" onclick="goToScreen('screen-2')">← J. Taylor · User Detail</button>
+
+      <div class="op-page-header">
+        <div>
+          <h1>Apply Cool-Off Block</h1>
+          <p>Setting a weekly usage limit for J. Taylor (ID #88421)</p>
+        </div>
+      </div>
+
+      <!-- Current status alert -->
+      <div style="background:var(--op-orange-bg);border:1px solid #FCD34D;border-radius:var(--radius-sm);padding:14px 18px;font-size:14px;color:var(--op-orange);">
+        <strong>⚠ Usage alert:</strong> J. Taylor has used <strong>18h 20m</strong> this week and has no active limits. They are approaching high-risk thresholds.
+      </div>
+
+      <!-- Block configuration form -->
+      <div class="set-block-card">
+        <div class="block-title">
+          <div class="block-icon">🔒</div>
+          <h3>Cool-Off Block Configuration</h3>
+        </div>
+
+        <div class="form-group">
+          <label>Weekly Hours Limit</label>
+          <div class="hrs-input-wrap">
+            <input class="hrs-input" type="number" value="20" min="1" max="168" id="hrs-limit" />
+            <span class="hrs-unit">hours per week</span>
+          </div>
+          <div class="form-help">User will be automatically logged out once this limit is reached. Limit resets every Monday at 00:00.</div>
+        </div>
+
+        <div class="form-group">
+          <label>Action when limit is reached</label>
+          <div class="radio-group">
+            <label class="radio-option selected" id="opt-logout">
+              <input type="radio" name="action" value="logout" checked />
+              <div>
+                <div class="ro-label">Auto logout</div>
+                <div class="ro-desc">User is immediately logged out and cannot log back in until the week resets.</div>
+              </div>
+            </label>
+            <label class="radio-option" id="opt-warn">
+              <input type="radio" name="action" value="warn" />
+              <div>
+                <div class="ro-label">Show warning only</div>
+                <div class="ro-desc">User receives a warning message but remains logged in.</div>
+              </div>
+            </label>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label>Effective from</label>
+          <select style="width:100%;padding:10px 14px;border:1px solid var(--op-border);border-radius:6px;font-size:14px;color:var(--op-text);background:#fff;">
+            <option selected>Immediately</option>
+            <option>Start of next week (Mon 00:00)</option>
+          </select>
+          <div class="form-help">Selecting "Immediately" means any remaining time this week counts toward the limit.</div>
+        </div>
+
+        <div style="background:var(--op-bg);border-radius:var(--radius-sm);padding:12px 16px;margin-bottom:18px;font-size:13px;">
+          <div style="font-weight:700;margin-bottom:6px;">Block summary</div>
+          <div style="color:var(--op-text-muted);line-height:1.7;">
+            J. Taylor will be <strong style="color:var(--op-text)">automatically logged out</strong> once they reach
+            <strong style="color:var(--op-text)" id="summary-hrs">20</strong> hours this week.
+            They have already used <strong style="color:var(--op-orange)">18h 20m</strong>, leaving
+            <strong style="color:var(--op-text)" id="summary-remaining">1h 40m</strong> remaining.
+            This block takes effect <strong style="color:var(--op-text)">immediately</strong>.
+          </div>
+        </div>
+
+        <button class="btn-apply" onclick="goToScreen('screen-4')">
+          Apply Block
+        </button>
+
+      </div>
+
+    </div>
+
+  </div>
+
+  <!-- ======================================================
+       SCREEN 4 — Block Confirmed
+       ====================================================== -->
+  <div class="screen" id="screen-4">
+
+    <header class="op-header">
+      <div class="op-logo">
+        <div class="mark">SB</div>
+        <div class="name">
+          Sky Bet Operator Hub
+          <span class="sub">Responsible Gambling Tools</span>
+        </div>
+      </div>
+      <div class="op-user">
+        <span>Sarah Mitchell</span>
+        <div class="op-avatar">SM</div>
+      </div>
+    </header>
+
+    <nav class="op-subnav">
+      <button class="active">User Monitoring</button>
+      <button>Cool-Off Blocks</button>
+      <button>Reports</button>
+      <button>Settings</button>
+    </nav>
+
+    <div class="op-content">
+
+      <!-- Success card -->
+      <div class="confirm-card">
+
+        <div class="confirm-icon">✅</div>
+
+        <h2>Block Applied</h2>
+
+        <p>
+          <strong>J. Taylor</strong> (ID #88421) will be automatically logged out when they reach
+          <strong>20 hours</strong> of activity this week.
+          With <strong>18h 20m</strong> already used, they have approximately
+          <strong>1 hour 40 minutes</strong> of access remaining.
+        </p>
+
+        <!-- Audit log -->
+        <div class="audit-log">
+          <div class="al-title">Audit Log</div>
+          <div class="audit-entry">
+            <div class="ae-dot"></div>
+            <div>
+              <div class="ae-text">
+                <strong>Cool-off block applied</strong> — Weekly limit set to 20h, action: auto-logout, effective immediately.
+                Applied by <strong>Sarah Mitchell</strong>.
+              </div>
+              <div class="ae-meta">Today · 14:32 · User #88421 · J. Taylor</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- What happens next -->
+        <div style="background:var(--op-blue-light);border:1px solid #BFDBFE;border-radius:var(--radius-sm);padding:14px 18px;text-align:left;width:100%;max-width:420px;font-size:13px;">
+          <div style="font-weight:700;color:var(--op-blue);margin-bottom:8px;">What happens next</div>
+          <ul style="color:var(--op-text-muted);padding-left:18px;line-height:1.9;">
+            <li>J. Taylor will see a warning banner when they have 30 mins of access remaining</li>
+            <li>At 20 hours, they will be automatically logged out</li>
+            <li>They will be shown a responsible gambling message on logout</li>
+            <li>The limit resets on Monday at 00:00</li>
+          </ul>
+        </div>
+
+        <div style="display:flex;gap:12px;flex-wrap:wrap;justify-content:center;">
+          <button class="btn-done" onclick="goToScreen('screen-5')" style="background:var(--sb-blue);">View customer experience →</button>
+          <button class="btn-op-secondary" onclick="goToScreen('screen-1')">← Back to Dashboard</button>
+          <button class="btn-op-secondary" onclick="window.location.href='index.html'">Prototype Home</button>
+        </div>
+
+      </div>
+
+    </div>
+
+  </div>
+
+  <!-- ======================================================
+       SCREEN 5 — Customer POV: Approaching Limit
+       ====================================================== -->
+  <div class="screen" id="screen-5">
+
+    <!-- Header -->
+    <header class="sb-header">
+      <div class="header-logo">Sky<span>Bet</span></div>
+      <div class="header-right">
+        <div class="session-timer">
+          <span class="dot"></span>
+          Active 19:50
+        </div>
+        <div class="avatar">JT</div>
+      </div>
+    </header>
+
+    <!-- APPROACHING LIMIT BANNER -->
+    <div class="reminder-banner" style="background: linear-gradient(135deg, #B45309, #D97706);">
+      <span class="banner-icon">⚠️</span>
+      <div class="banner-text">
+        <strong>Weekly limit approaching</strong> · You're close to your 20-hour limit. You have approximately <strong>10 minutes</strong> remaining this week.
+      </div>
+    </div>
+
+    <!-- Sports nav -->
+    <nav class="sports-nav">
+      <button class="active">Football</button>
+      <button>Horse Racing</button>
+      <button>Tennis</button>
+      <button>Basketball</button>
+      <button>Cricket</button>
+    </nav>
+
+    <!-- App content -->
+    <div class="app-content">
+
+      <div class="bet-card">
+        <div class="bet-header">
+          <span>Premier League</span>
+          <span class="live-badge">LIVE</span>
+        </div>
+        <div class="match">
+          <div class="match-teams">
+            <span>Manchester United</span>
+            <div style="text-align:center">
+              <div class="match-score">1 – 1</div>
+              <div class="match-time">82'</div>
+            </div>
+            <span>Liverpool</span>
+          </div>
+          <div class="bet-buttons">
+            <div class="bet-btn">
+              <div class="bet-label">Man Utd</div>
+              <div class="bet-odds">7/4</div>
+            </div>
+            <div class="bet-btn">
+              <div class="bet-label">Draw</div>
+              <div class="bet-odds">12/5</div>
+            </div>
+            <div class="bet-btn">
+              <div class="bet-label">Liverpool</div>
+              <div class="bet-odds">4/5</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="bet-card">
+        <div class="bet-header">
+          <span>Champions League</span>
+          <span class="live-badge">LIVE</span>
+        </div>
+        <div class="match">
+          <div class="match-teams">
+            <span>Bayern Munich</span>
+            <div style="text-align:center">
+              <div class="match-score">2 – 0</div>
+              <div class="match-time">45+2'</div>
+            </div>
+            <span>Inter Milan</span>
+          </div>
+          <div class="bet-buttons">
+            <div class="bet-btn"><div class="bet-label">Bayern</div><div class="bet-odds">4/7</div></div>
+            <div class="bet-btn"><div class="bet-label">Draw</div><div class="bet-odds">4/1</div></div>
+            <div class="bet-btn"><div class="bet-label">Inter</div><div class="bet-odds">9/1</div></div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+    <div class="betslip-bar">
+      <div class="bs-left">Betslip <span class="bs-count">3</span></div>
+      <div class="bs-amount">£24.75</div>
+    </div>
+
+    <div style="background:var(--sb-bg);padding:10px 20px;text-align:center;border-top:1px solid var(--sb-border);">
+      <span style="font-size:12px;color:var(--sb-text-muted);">Prototype · Customer will hit limit soon · </span>
+      <button onclick="goToScreen('screen-6')" style="background:var(--sb-orange);color:#fff;font-size:12px;padding:6px 16px;border-radius:20px;font-weight:700;">Continue countdown →</button>
+    </div>
+
+  </div>
+
+  <!-- ======================================================
+       SCREEN 6 — Customer POV: Countdown to Logout
+       ====================================================== -->
+  <div class="screen" id="screen-6">
+
+    <header class="sb-header">
+      <div class="header-logo">Sky<span>Bet</span></div>
+      <div class="header-right">
+        <div class="session-timer">
+          <span class="dot"></span>
+          Active 19:59
+        </div>
+        <div class="avatar">JT</div>
+      </div>
+    </header>
+
+    <!-- CRITICAL COUNTDOWN BANNER -->
+    <div class="reminder-banner" style="background: linear-gradient(135deg, #DC2626, #EF4444); border-bottom-color: #DC2626;">
+      <span class="banner-icon">🚨</span>
+      <div class="banner-text">
+        <strong>You're about to be logged out</strong> · Your weekly limit will be reached in:
+      </div>
+      <div class="banner-countdown" id="limit-countdown-display">00:10:00</div>
+    </div>
+
+    <nav class="sports-nav">
+      <button class="active">Football</button>
+      <button>Horse Racing</button>
+      <button>Tennis</button>
+      <button>Basketball</button>
+      <button>Cricket</button>
+    </nav>
+
+    <div class="app-content">
+
+      <div class="bet-card">
+        <div class="bet-header">
+          <span>Premier League</span>
+          <span class="live-badge">LIVE</span>
+        </div>
+        <div class="match">
+          <div class="match-teams">
+            <span>Manchester United</span>
+            <div style="text-align:center">
+              <div class="match-score">2 – 1</div>
+              <div class="match-time">89'</div>
+            </div>
+            <span>Liverpool</span>
+          </div>
+          <div class="bet-buttons">
+            <div class="bet-btn"><div class="bet-label">Man Utd</div><div class="bet-odds">4/5</div></div>
+            <div class="bet-btn"><div class="bet-label">Draw</div><div class="bet-odds">3/1</div></div>
+            <div class="bet-btn"><div class="bet-label">Liverpool</div><div class="bet-odds">7/1</div></div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+    <div class="betslip-bar">
+      <div class="bs-left">Betslip <span class="bs-count">3</span></div>
+      <div class="bs-amount">£24.75</div>
+    </div>
+
+  </div>
+
+  <!-- ======================================================
+       SCREEN 7 — Auto-Logout Confirmation
+       ====================================================== -->
+  <div class="screen" id="screen-7">
+
+    <header class="sb-header">
+      <div class="header-logo">Sky<span>Bet</span></div>
+    </header>
+
+    <div class="break-screen">
+
+      <div class="break-icon">🚫</div>
+
+      <h2>Session ended</h2>
+
+      <p>
+        Your weekly cool-off limit has been reached. For your own protection, you've been logged out.
+      </p>
+
+      <div class="break-stat">
+        <div class="stat-label">Weekly usage limit</div>
+        <div class="stat-value" style="color:var(--sb-red);">20h 00m</div>
+      </div>
+
+      <p style="font-size:13px;color:var(--sb-text-muted);max-width:340px;line-height:1.6;">
+        <strong>Your limit resets on Monday at 00:00 GMT.</strong>
+        <br><br>
+        If you need support with your gambling, visit our <strong style="color:var(--sb-text);">Safer Gambling</strong> tools or speak to our support team.
+      </p>
+
+      <button class="btn-return" onclick="window.location.href='index.html'">← Back to Prototype Home</button>
+
+    </div>
+
+  </div>
+
+  <script>
+    function goToScreen(id) {
+      document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+      document.getElementById(id).classList.add('active');
+      window.scrollTo(0, 0);
+    }
+
+    // Keep radio selection visual in sync
+    document.querySelectorAll('input[name="action"]').forEach(radio => {
+      radio.addEventListener('change', () => {
+        document.querySelectorAll('.radio-option').forEach(opt => opt.classList.remove('selected'));
+        radio.closest('.radio-option').classList.add('selected');
+      });
+    });
+
+    // Update summary remaining time when hrs-limit changes
+    const hrsInput = document.getElementById('hrs-limit');
+    const summaryHrs = document.getElementById('summary-hrs');
+    const summaryRemaining = document.getElementById('summary-remaining');
+
+    if (hrsInput) {
+      hrsInput.addEventListener('input', () => {
+        const limit = parseFloat(hrsInput.value) || 20;
+        const used = 18 + 20/60; // 18h 20m
+        const remaining = limit - used;
+        summaryHrs.textContent = limit;
+        if (remaining <= 0) {
+          summaryRemaining.textContent = '0m (limit already exceeded)';
+          summaryRemaining.style.color = 'var(--op-red)';
+        } else {
+          const remH = Math.floor(remaining);
+          const remM = Math.round((remaining - remH) * 60);
+          summaryRemaining.textContent = remH > 0 ? `${remH}h ${remM}m` : `${remM}m`;
+          summaryRemaining.style.color = 'var(--op-text)';
+        }
+      });
+    }
+
+    // Customer POV countdown timer for screen 6
+    let limitCountdownSeconds = 10 * 60; // 10 minutes
+    let limitCountdownTimer = null;
+
+    // Override goToScreen to start countdown when entering screen 6
+    const originalGoToScreen = goToScreen;
+    goToScreen = function(id) {
+      originalGoToScreen(id);
+
+      if (id === 'screen-6') {
+        startLimitCountdown();
+      }
+    };
+
+    function startLimitCountdown() {
+      if (limitCountdownTimer) clearInterval(limitCountdownTimer);
+
+      limitCountdownTimer = setInterval(() => {
+        if (limitCountdownSeconds <= 0) {
+          clearInterval(limitCountdownTimer);
+          goToScreen('screen-7'); // Auto-transition to logout screen
+          return;
+        }
+
+        limitCountdownSeconds--;
+        const h = Math.floor(limitCountdownSeconds / 3600);
+        const m = Math.floor((limitCountdownSeconds % 3600) / 60);
+        const s = limitCountdownSeconds % 60;
+        const el = document.getElementById('limit-countdown-display');
+        if (el) {
+          el.textContent = String(h).padStart(2,'0') + ':' + String(m).padStart(2,'0') + ':' + String(s).padStart(2,'0');
+        }
+      }, 1000);
+    }
+  </script>
+
+</body>
+</html>

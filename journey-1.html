@@ -1,0 +1,394 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Journey 1 — Low Risk · Adaptive Cool Offs</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body class="j1-body">
+
+  <!-- ======================================================
+       SCREEN 1 — App Home (user browsing, modal not yet shown)
+       ====================================================== -->
+  <div class="screen active" id="screen-1">
+
+    <!-- Header -->
+    <header class="sb-header">
+      <div class="header-logo">Sky<span>Bet</span></div>
+      <div class="header-right">
+        <div class="session-timer">
+          <span class="dot"></span>
+          Active 12:00
+        </div>
+        <div class="avatar">JT</div>
+      </div>
+    </header>
+
+    <!-- Sports Nav -->
+    <nav class="sports-nav">
+      <button class="active">Football</button>
+      <button>Horse Racing</button>
+      <button>Tennis</button>
+      <button>Basketball</button>
+      <button>Cricket</button>
+      <button>Golf</button>
+    </nav>
+
+    <!-- App Content -->
+    <div class="app-content">
+
+      <!-- Live match 1 -->
+      <div class="bet-card">
+        <div class="bet-header">
+          <span>Premier League</span>
+          <span class="live-badge">LIVE</span>
+        </div>
+        <div class="match">
+          <div class="match-teams">
+            <span>Arsenal</span>
+            <div style="text-align:center">
+              <div class="match-score">2 – 1</div>
+              <div class="match-time">67'</div>
+            </div>
+            <span>Chelsea</span>
+          </div>
+          <div class="bet-buttons">
+            <div class="bet-btn">
+              <div class="bet-label">Arsenal</div>
+              <div class="bet-odds">4/6</div>
+            </div>
+            <div class="bet-btn">
+              <div class="bet-label">Draw</div>
+              <div class="bet-odds">11/4</div>
+            </div>
+            <div class="bet-btn">
+              <div class="bet-label">Chelsea</div>
+              <div class="bet-odds">4/1</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Live match 2 -->
+      <div class="bet-card">
+        <div class="bet-header">
+          <span>La Liga</span>
+          <span class="live-badge">LIVE</span>
+        </div>
+        <div class="match">
+          <div class="match-teams">
+            <span>Barcelona</span>
+            <div style="text-align:center">
+              <div class="match-score">0 – 0</div>
+              <div class="match-time">24'</div>
+            </div>
+            <span>Real Madrid</span>
+          </div>
+          <div class="bet-buttons">
+            <div class="bet-btn">
+              <div class="bet-label">Barcelona</div>
+              <div class="bet-odds">6/5</div>
+            </div>
+            <div class="bet-btn">
+              <div class="bet-label">Draw</div>
+              <div class="bet-odds">12/5</div>
+            </div>
+            <div class="bet-btn">
+              <div class="bet-label">Real Madrid</div>
+              <div class="bet-odds">9/5</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Upcoming match -->
+      <div class="bet-card">
+        <div class="bet-header">
+          <span>Champions League · Tomorrow 20:00</span>
+        </div>
+        <div class="match">
+          <div class="match-teams">
+            <span>Man City</span>
+            <div style="text-align:center">
+              <div style="font-size:13px;color:var(--sb-text-muted)">vs</div>
+            </div>
+            <span>PSG</span>
+          </div>
+          <div class="bet-buttons">
+            <div class="bet-btn">
+              <div class="bet-label">Man City</div>
+              <div class="bet-odds">4/5</div>
+            </div>
+            <div class="bet-btn">
+              <div class="bet-label">Draw</div>
+              <div class="bet-odds">3/1</div>
+            </div>
+            <div class="bet-btn">
+              <div class="bet-label">PSG</div>
+              <div class="bet-odds">16/5</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- Betslip Bar -->
+    <div class="betslip-bar">
+      <div class="bs-left">
+        Betslip <span class="bs-count">2</span>
+      </div>
+      <div class="bs-amount">£12.50</div>
+    </div>
+
+    <!-- Prototype nav hint -->
+    <div style="background:var(--sb-bg);padding:10px 20px;text-align:center;border-top:1px solid var(--sb-border);">
+      <span style="font-size:12px;color:var(--sb-text-muted);">Prototype · </span>
+      <button onclick="showModal()" style="background:var(--sb-orange);color:#fff;font-size:12px;padding:6px 16px;border-radius:20px;font-weight:700;">Trigger Cool-Off Alert →</button>
+    </div>
+
+  </div>
+
+  <!-- ======================================================
+       SCREEN 2 — Cool-Off Modal
+       ====================================================== -->
+  <div class="screen" id="screen-2">
+
+    <!-- Same app header behind the modal -->
+    <header class="sb-header">
+      <div class="header-logo">Sky<span>Bet</span></div>
+      <div class="header-right">
+        <div class="session-timer">
+          <span class="dot"></span>
+          Active 12:00
+        </div>
+        <div class="avatar">JT</div>
+      </div>
+    </header>
+
+    <nav class="sports-nav">
+      <button class="active">Football</button>
+      <button>Horse Racing</button>
+      <button>Tennis</button>
+      <button>Basketball</button>
+    </nav>
+
+    <!-- Blurred background content (decorative) -->
+    <div class="app-content" style="filter:blur(2px);pointer-events:none;opacity:0.4;flex:1;">
+      <div class="bet-card">
+        <div class="bet-header"><span>Premier League</span><span class="live-badge">LIVE</span></div>
+        <div class="match">
+          <div class="match-teams"><span>Arsenal</span><div class="match-score">2 – 1</div><span>Chelsea</span></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Modal Overlay -->
+    <div class="modal-overlay">
+      <div class="modal-sheet">
+        <div class="modal-handle"></div>
+
+        <div class="modal-icon">⏱️</div>
+
+        <h2>Time for a break?</h2>
+
+        <p class="modal-body">
+          You've been active for <strong>12 hours</strong> today.
+          Taking regular breaks helps you stay in control and enjoy betting responsibly.
+        </p>
+
+        <div class="modal-warning">
+          ⚠️ We'll automatically log you out in <strong>1 hour</strong> if you stay active.
+        </div>
+
+        <div class="modal-actions">
+          <button class="btn-primary-green" onclick="goToScreen('screen-3')">
+            Take a Break Now
+          </button>
+          <button class="btn-ghost" onclick="goToScreen('screen-4')">
+            Remind me in 30 mins
+          </button>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- ======================================================
+       SCREEN 3 — Break Confirmed
+       ====================================================== -->
+  <div class="screen" id="screen-3">
+
+    <header class="sb-header">
+      <div class="header-logo">Sky<span>Bet</span></div>
+    </header>
+
+    <div class="break-screen">
+
+      <div class="break-icon">☕</div>
+
+      <h2>Enjoy your break</h2>
+
+      <p>
+        You've been logged out. Well done for taking a moment to step away — we'll be here when you're ready.
+      </p>
+
+      <div class="break-stat">
+        <div class="stat-label">Time active today</div>
+        <div class="stat-value">12h 00m</div>
+      </div>
+
+      <p style="font-size:13px;color:var(--sb-text-muted);max-width:300px;">
+        Did you know? Setting a deposit limit can help you keep betting fun. Visit <strong style="color:var(--sb-text)">My Account &gt; Safer Gambling</strong> when you return.
+      </p>
+
+      <button class="btn-return" onclick="window.location.href='index.html'">← Back to Prototype Home</button>
+
+    </div>
+
+  </div>
+
+  <!-- ======================================================
+       SCREEN 4 — App continues with reminder banner
+       ====================================================== -->
+  <div class="screen" id="screen-4">
+
+    <header class="sb-header">
+      <div class="header-logo">Sky<span>Bet</span></div>
+      <div class="header-right">
+        <div class="session-timer">
+          <span class="dot"></span>
+          Active 12:00
+        </div>
+        <div class="avatar">JT</div>
+      </div>
+    </header>
+
+    <!-- Persistent countdown banner -->
+    <div class="reminder-banner">
+      <span class="banner-icon">⚠️</span>
+      <div class="banner-text">
+        <strong>Auto-logout active</strong> · You've been on for 12 hours. We'll log you out automatically in:
+      </div>
+      <div class="banner-countdown" id="countdown-display">59:59</div>
+    </div>
+
+    <nav class="sports-nav">
+      <button class="active">Football</button>
+      <button>Horse Racing</button>
+      <button>Tennis</button>
+      <button>Basketball</button>
+      <button>Cricket</button>
+      <button>Golf</button>
+    </nav>
+
+    <div class="app-content">
+
+      <div class="bet-card">
+        <div class="bet-header">
+          <span>Premier League</span>
+          <span class="live-badge">LIVE</span>
+        </div>
+        <div class="match">
+          <div class="match-teams">
+            <span>Arsenal</span>
+            <div style="text-align:center">
+              <div class="match-score">2 – 1</div>
+              <div class="match-time">72'</div>
+            </div>
+            <span>Chelsea</span>
+          </div>
+          <div class="bet-buttons">
+            <div class="bet-btn">
+              <div class="bet-label">Arsenal</div>
+              <div class="bet-odds">2/5</div>
+            </div>
+            <div class="bet-btn">
+              <div class="bet-label">Draw</div>
+              <div class="bet-odds">3/1</div>
+            </div>
+            <div class="bet-btn">
+              <div class="bet-label">Chelsea</div>
+              <div class="bet-odds">6/1</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="bet-card">
+        <div class="bet-header">
+          <span>La Liga</span>
+          <span class="live-badge">LIVE</span>
+        </div>
+        <div class="match">
+          <div class="match-teams">
+            <span>Barcelona</span>
+            <div style="text-align:center">
+              <div class="match-score">1 – 0</div>
+              <div class="match-time">38'</div>
+            </div>
+            <span>Real Madrid</span>
+          </div>
+          <div class="bet-buttons">
+            <div class="bet-btn"><div class="bet-label">Barcelona</div><div class="bet-odds">4/6</div></div>
+            <div class="bet-btn"><div class="bet-label">Draw</div><div class="bet-odds">13/5</div></div>
+            <div class="bet-btn"><div class="bet-label">Real Madrid</div><div class="bet-odds">4/1</div></div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+    <div class="betslip-bar">
+      <div class="bs-left">Betslip <span class="bs-count">2</span></div>
+      <div class="bs-amount">£12.50</div>
+    </div>
+
+    <div style="background:var(--sb-bg);padding:10px 20px;text-align:center;border-top:1px solid var(--sb-border);">
+      <span style="font-size:12px;color:var(--sb-text-muted);">Prototype · </span>
+      <a href="index.html" style="font-size:12px;color:var(--sb-green);font-weight:600;">← Back to Home</a>
+    </div>
+
+  </div>
+
+  <script>
+    // Navigate to a screen by ID
+    function goToScreen(id) {
+      document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+      document.getElementById(id).classList.add('active');
+      window.scrollTo(0, 0);
+
+      // Start countdown when entering screen 4
+      if (id === 'screen-4') startCountdown();
+    }
+
+    // Show modal by going to screen 2
+    function showModal() {
+      goToScreen('screen-2');
+    }
+
+    // Countdown timer for screen 4
+    let countdownSeconds = 59 * 60 + 59; // 59:59
+    let countdownTimer = null;
+
+    function startCountdown() {
+      if (countdownTimer) return; // already running
+      countdownTimer = setInterval(() => {
+        if (countdownSeconds <= 0) {
+          clearInterval(countdownTimer);
+          return;
+        }
+        countdownSeconds--;
+        const m = Math.floor(countdownSeconds / 60);
+        const s = countdownSeconds % 60;
+        const el = document.getElementById('countdown-display');
+        if (el) {
+          el.textContent = String(m).padStart(2,'0') + ':' + String(s).padStart(2,'0');
+        }
+      }, 1000);
+    }
+  </script>
+
+</body>
+</html>
