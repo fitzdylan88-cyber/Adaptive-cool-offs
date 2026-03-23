@@ -1,0 +1,149 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --nav-height: 64px;
+  --safe-bottom: env(safe-area-inset-bottom, 0px);
+}
+
+* {
+  -webkit-tap-highlight-color: transparent;
+  box-sizing: border-box;
+}
+
+html, body, #root {
+  height: 100%;
+  width: 100%;
+  overflow: hidden;
+  background: #1a1a2e;
+  color: #f1f5f9;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+}
+
+.app-shell {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  position: relative;
+}
+
+/* Leaflet map fills container */
+.leaflet-container {
+  background: #1a1a2e !important;
+}
+
+/* Custom price pin on map */
+.price-pin {
+  background: #f97316;
+  color: white;
+  border-radius: 20px;
+  padding: 4px 8px;
+  font-size: 13px;
+  font-weight: 700;
+  white-space: nowrap;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.5);
+  border: 2px solid rgba(255,255,255,0.2);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.price-pin.deal {
+  background: #22c55e;
+  animation: pulse-pin 2s infinite;
+}
+
+.price-pin.no-price {
+  background: #374151;
+}
+
+.price-pin::after {
+  content: '';
+  position: absolute;
+  bottom: -6px;
+  left: 50%;
+  transform: translateX(-50%);
+  border-left: 6px solid transparent;
+  border-right: 6px solid transparent;
+  border-top: 6px solid #f97316;
+}
+
+.price-pin.deal::after {
+  border-top-color: #22c55e;
+}
+
+.price-pin.no-price::after {
+  border-top-color: #374151;
+}
+
+@keyframes pulse-pin {
+  0%, 100% { box-shadow: 0 2px 8px rgba(34,197,94,0.4); }
+  50% { box-shadow: 0 2px 20px rgba(34,197,94,0.8); }
+}
+
+/* Bottom sheet */
+.bottom-sheet {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: var(--nav-height);
+  background: #1e293b;
+  border-radius: 20px 20px 0 0;
+  box-shadow: 0 -4px 30px rgba(0,0,0,0.5);
+  transition: transform 0.3s cubic-bezier(0.32, 0.72, 0, 1);
+  z-index: 1000;
+  overflow: hidden;
+}
+
+.bottom-sheet-handle {
+  width: 36px;
+  height: 4px;
+  background: #475569;
+  border-radius: 2px;
+  margin: 12px auto 8px;
+}
+
+/* Scrollable list */
+.scroll-list {
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+/* Fuel type pill */
+.fuel-pill {
+  padding: 6px 14px;
+  border-radius: 20px;
+  font-size: 13px;
+  font-weight: 600;
+  border: 1.5px solid transparent;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: all 0.15s;
+}
+
+/* Card */
+.card {
+  background: #0f172a;
+  border-radius: 12px;
+  border: 1px solid #1e3a5f;
+}
+
+/* Animations */
+@keyframes slide-up {
+  from { transform: translateY(20px); opacity: 0; }
+  to { transform: translateY(0); opacity: 1; }
+}
+
+.slide-up { animation: slide-up 0.25s ease-out; }
+
+@keyframes fade-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+.fade-in { animation: fade-in 0.2s ease-out; }
+
+/* Safe area for bottom nav */
+.safe-bottom { padding-bottom: var(--safe-bottom); }
